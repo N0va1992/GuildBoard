@@ -13,6 +13,7 @@ import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.widget.PopupMenu
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.DialogFragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -116,7 +117,7 @@ class GuildDetailsDialogFragment : DialogFragment() {
         for (i in 0 until popup.menu.size()) {
             val item = popup.menu.getItem(i)
             val span = SpannableString(item.title)
-            span.setSpan(ForegroundColorSpan(Color.WHITE), 0, span.length, 0)
+            span.setSpan(ForegroundColorSpan(ContextCompat.getColor(requireContext(), R.color.text_white)), 0, span.length, 0)
             item.title = span
         }
 

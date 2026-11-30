@@ -56,6 +56,7 @@ class ChatFragment : Fragment() {
         }
 
         checkLoginState()
+        loadChatHeader(view)
         loadMessagesFromDb()
         setupRecyclerView()
         setupSendButton()
@@ -79,12 +80,20 @@ class ChatFragment : Fragment() {
         }
     }
 
+    private fun loadChatHeader(root: View) {
+        val event = dbHelper.getAllGameEvents().firstOrNull { it.id == CURRENT_EVENT_ID.toString() }
+        tvStatus.text = event?.title ?: "Czat stołu"
+        root.findViewById<TextView>(R.id.tvChatSubtitle).text =
+            if (event != null) "Połączono • ${event.currentSeats}/${event.maxSeats} graczy" else "Połączono"
+    }
+
     private fun loadMessagesFromDb() {
         messagesList = dbHelper.getChatMessages(eventId = CURRENT_EVENT_ID).toMutableList()
     }
 
     private fun setupRecyclerView() {
-        adapter = ChatAdapter(messagesList)
+        val nick = (activity as? MainActivity)?.getCurrentUser()?.nickname
+        adapter = ChatAdapter(messagesList, nick)
         val layoutManager = LinearLayoutManager(requireContext())
         layoutManager.stackFromEnd = true
         rvMessages.layoutManager = layoutManager
@@ -106,7 +115,7 @@ class ChatFragment : Fragment() {
                 etMessageInput.setText("")
                 rvMessages.smoothScrollToPosition(adapter.itemCount - 1)
             } else if (text.isEmpty()) {
-                Toast.makeText(requireContext(), "Wpisz wiadomość...", Toast.LENGTH_SHORT).show()
+                etMessageInput.requestFocus()
             } else {
                 Toast.makeText(requireContext(), "Zaloguj się aby wysłać", Toast.LENGTH_SHORT).show()
             }

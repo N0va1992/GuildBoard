@@ -1,92 +1,110 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:layout_marginBottom="10dp"
-    android:background="@drawable/bg_rounded_card"
-    android:padding="12dp">
+    android:layout_marginBottom="12dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical">
-
-        <ImageView
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:src="@drawable/ic_guild"
-            app:tint="@color/accent_gold"
-            android:background="@drawable/bg_chip"
-            android:padding="8dp"
-            android:contentDescription="Herb Gildii" />
+        android:orientation="vertical"
+        android:padding="14dp">
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:layout_marginStart="12dp">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <TextView
-                android:id="@+id/tvGuildName"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Nazwa Gildii"
-                android:textColor="@color/text_white"
-                android:textSize="16sp"
+                android:id="@+id/tvGuildCrest"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_thumb"
+                android:backgroundTint="@color/accent_gold_container"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:text="KG"
+                android:textColor="@color/accent_gold"
+                android:textSize="18sp"
                 android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/tvGuildCityAndMembers"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="Miasto: Kraków | Członków: 12"
-                android:textColor="@color/accent_gold"
-                android:textSize="12sp" />
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvGuildName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:text="Nazwa Gildii"
+                    android:textColor="@color/text_white"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvGuildCityAndMembers"
+                    style="@style/Widget.GuildBoard.MetaText"
+                    android:layout_marginTop="2dp"
+                    android:drawableStart="@drawable/ic_location_small"
+                    android:text="Kraków • 12 członków"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvGuildDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:ellipsize="end"
+            android:lineSpacingExtra="2dp"
+            android:maxLines="3"
+            android:text="Opis grupy i zasady..."
+            android:textColor="@color/text_white"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tvGuildApproval"
+            style="@style/Widget.GuildBoard.Badge"
+            android:layout_marginTop="10dp"
+            android:backgroundTint="@color/card_elevated"
+            android:drawableStart="@drawable/ic_lock_small"
+            android:drawablePadding="4dp"
+            android:drawableTint="@color/text_muted"
+            android:gravity="center_vertical"
+            android:text="Dołączenie wymaga akceptacji"
+            android:textColor="@color/text_muted"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnJoinGuild"
+                style="@style/Widget.GuildBoard.Button.Small.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Dołącz" />
+
+            <Button
+                android:id="@+id/btnGuildDetails"
+                style="@style/Widget.GuildBoard.Button.Small.Tonal"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:text="Szczegóły" />
         </LinearLayout>
     </LinearLayout>
-
-    <TextView
-        android:id="@+id/tvGuildDescription"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="Opis grupy i zasady..."
-        android:textColor="@color/text_muted"
-        android:textSize="12sp"
-        android:maxLines="2" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginTop="10dp">
-
-        <Button
-            android:id="@+id/btnGuildDetails"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:backgroundTint="@color/accent_gold"
-            android:text="Szczegóły / Zarządzanie"
-            android:textColor="@color/bg_dark"
-            android:textSize="12sp"
-            android:textStyle="bold" />
-
-        <Button
-            android:id="@+id/btnJoinGuild"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="8dp"
-            android:backgroundTint="@color/surface_dark"
-            android:text="Dołącz do gildii"
-            android:textColor="@color/text_white"
-            android:textSize="12sp" />
-    </LinearLayout>
-
-</LinearLayout>
+</com.google.android.material.card.MaterialCardView>

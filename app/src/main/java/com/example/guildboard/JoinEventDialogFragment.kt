@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.TextView
 import android.widget.Toast
@@ -25,6 +26,7 @@ class JoinEventDialogFragment : DialogFragment() {
     private var eventTitle: String = ""
     private var currentRole: String = ""
     private var currentCommitment: String = ""
+    private var observerOnly: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,6 +35,7 @@ class JoinEventDialogFragment : DialogFragment() {
             eventTitle = it.getString(ARG_EVENT_TITLE, "")
             currentRole = it.getString(ARG_ROLE, "")
             currentCommitment = it.getString(ARG_COMMITMENT, "")
+            observerOnly = it.getBoolean(ARG_OBSERVER_ONLY, false)
         }
     }
 
@@ -66,6 +69,8 @@ class JoinEventDialogFragment : DialogFragment() {
             "Na pewno będę" -> rgCommitment.check(R.id.rbCommSure) // dla pewności
         }
 
+        if (observerOnly) applyObserverOnly(view)
+
         tvCancel.setOnClickListener { dismiss() }
 
         btnSave.setOnClickListener {
@@ -80,9 +85,10 @@ class JoinEventDialogFragment : DialogFragment() {
             }
 
             val role = if (rgRole.checkedRadioButtonId == R.id.rbRoleGm) "Mistrz Gry" else "Gracz"
-            val commitment = when (rgCommitment.checkedRadioButtonId) {
-                R.id.rbCommMaybe -> "Może będę"
-                R.id.rbCommObserver -> "Tylko obserwuję"
+            val commitment = when {
+                observerOnly -> "Tylko obserwuję"
+                rgCommitment.checkedRadioButtonId == R.id.rbCommMaybe -> "Może będę"
+                rgCommitment.checkedRadioButtonId == R.id.rbCommObserver -> "Tylko obserwuję"
                 else -> "Na pewno"
             }
 
@@ -94,6 +100,20 @@ class JoinEventDialogFragment : DialogFragment() {
         }
 
         return view
+    }
+
+    // stół pełny, więc zostaje tylko opcja obserwatora
+    private fun applyObserverOnly(view: View) {
+        tvTitle.text = "Obserwuj: $eventTitle"
+        rgCommitment.check(R.id.rbCommObserver)
+        listOf(R.id.rbCommSure, R.id.rbCommMaybe).forEach { id ->
+            view.findViewById<RadioButton>(id).apply {
+                isEnabled = false
+                alpha = 0.4f
+                text = "$text (brak miejsc)"
+            }
+        }
+        btnSave.text = "Obserwuj wydarzenie"
     }
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
@@ -116,14 +136,22 @@ class JoinEventDialogFragment : DialogFragment() {
         private const val ARG_EVENT_TITLE = "event_title"
         private const val ARG_ROLE = "event_role"
         private const val ARG_COMMITMENT = "event_commitment"
+        private const val ARG_OBSERVER_ONLY = "observer_only"
 
-        fun newInstance(id: Long, title: String, role: String, commitment: String): JoinEventDialogFragment {
+        fun newInstance(
+            id: Long,
+            title: String,
+            role: String,
+            commitment: String,
+            observerOnly: Boolean = false
+        ): JoinEventDialogFragment {
             val fragment = JoinEventDialogFragment()
             val args = Bundle().apply {
                 putLong(ARG_EVENT_ID, id)
                 putString(ARG_EVENT_TITLE, title)
                 putString(ARG_ROLE, role)
                 putString(ARG_COMMITMENT, commitment)
+                putBoolean(ARG_OBSERVER_ONLY, observerOnly)
             }
             fragment.arguments = args
             return fragment

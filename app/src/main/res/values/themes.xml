@@ -1,34 +1,50 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+    <!-- kolory są w values/colors.xml i values-night/colors.xml -->
     <style name="Base.Theme.GuildBoard" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Primary brand color -->
         <item name="colorPrimary">@color/accent_gold</item>
-        <item name="colorOnPrimary">@color/bg_dark</item>
+        <item name="colorOnPrimary">@color/on_accent</item>
+        <item name="colorPrimaryContainer">@color/accent_gold_container</item>
+        <item name="colorOnPrimaryContainer">@color/accent_gold</item>
+        <item name="colorSecondary">@color/accent_gold</item>
+        <item name="colorSecondaryContainer">@color/accent_gold_container</item>
+        <item name="colorOnSecondaryContainer">@color/accent_gold</item>
+        <item name="colorError">@color/danger</item>
+
         <item name="colorSurface">@color/surface_dark</item>
+        <item name="colorSurfaceContainerLowest">@color/bg_dark</item>
+        <item name="colorSurfaceContainerLow">@color/surface_dark</item>
         <item name="colorSurfaceContainer">@color/card_dark</item>
         <item name="colorSurfaceContainerHigh">@color/card_dark</item>
+        <item name="colorSurfaceContainerHighest">@color/card_elevated</item>
         <item name="colorOnSurface">@color/text_white</item>
-        <item name="android:statusBarColor">@color/surface_dark</item>
+        <item name="colorOnSurfaceVariant">@color/text_muted</item>
+        <item name="colorOutline">@color/stroke_subtle</item>
+        <item name="colorOutlineVariant">@color/divider_color</item>
+        <item name="android:colorBackground">@color/bg_dark</item>
         <item name="android:windowBackground">@color/bg_dark</item>
+        <item name="android:statusBarColor">@color/surface_dark</item>
+        <item name="android:navigationBarColor">@color/surface_dark</item>
 
-        <!-- Popup Menu Theme -->
+        <!-- domyślny wygląd przycisków -->
+        <item name="materialButtonStyle">@style/Widget.GuildBoard.Button</item>
+        <item name="materialCardViewStyle">@style/Widget.GuildBoard.Card</item>
+
         <item name="popupTheme">@style/CustomPopupMenuTheme</item>
         <item name="android:popupTheme">@style/CustomPopupMenuTheme</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.GuildBoard.AlertDialog</item>
 
-        <!-- DatePicker / TimePicker styles -->
         <item name="android:datePickerDialogTheme">@style/CustomPickerTheme</item>
         <item name="android:timePickerDialogTheme">@style/CustomPickerTheme</item>
     </style>
 
     <style name="Theme.GuildBoard" parent="Base.Theme.GuildBoard" />
 
-    <!-- Custom dark theme wrapper for PopupMenu -->
-    <style name="CustomPopupMenuTheme" parent="Theme.AppCompat.NoActionBar">
-        <item name="android:colorBackground">@color/card_dark</item>
-        <item name="colorBackgroundFloating">@color/card_dark</item>
-        <item name="colorSurface">@color/card_dark</item>
-        <item name="colorSurfaceContainer">@color/card_dark</item>
-        <item name="android:itemBackground">@color/card_dark</item>
+    <style name="CustomPopupMenuTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:colorBackground">@color/card_elevated</item>
+        <item name="colorBackgroundFloating">@color/card_elevated</item>
+        <item name="colorSurface">@color/card_elevated</item>
+        <item name="colorSurfaceContainer">@color/card_elevated</item>
+        <item name="android:itemBackground">@color/card_elevated</item>
         <item name="android:textColorPrimary">@color/text_white</item>
         <item name="android:textColor">@color/text_white</item>
         <item name="android:textColorSecondary">@color/accent_gold</item>
@@ -36,20 +52,26 @@
 
     <style name="CustomPickerTheme" parent="Theme.Material3.DayNight.Dialog">
         <item name="colorPrimary">@color/accent_gold</item>
-        <item name="colorOnPrimary">@color/bg_dark</item>
+        <item name="colorOnPrimary">@color/on_accent</item>
         <item name="colorSurface">@color/card_dark</item>
         <item name="colorOnSurface">@color/text_white</item>
         <item name="colorSurfaceVariant">@color/surface_dark</item>
         <item name="colorOnSurfaceVariant">@color/text_white</item>
-
         <item name="android:windowBackground">@color/card_dark</item>
         <item name="android:colorBackground">@color/card_dark</item>
         <item name="android:textColorPrimary">@color/text_white</item>
         <item name="android:textColorSecondary">@color/text_muted</item>
         <item name="android:textColor">@color/text_white</item>
-
-        <!-- Fix for the clock face in TimePickerDialog -->
         <item name="android:timePickerStyle">@style/CustomTimePickerStyle</item>
+    </style>
+
+    <style name="ThemeOverlay.GuildBoard.AlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/accent_gold</item>
+        <item name="colorSurface">@color/card_dark</item>
+        <item name="colorSurfaceContainerHigh">@color/card_dark</item>
+        <item name="colorOnSurface">@color/text_white</item>
+        <item name="colorOnSurfaceVariant">@color/text_muted</item>
+        <item name="materialButtonStyle">@style/Widget.Material3.Button.TextButton.Dialog</item>
     </style>
 
     <style name="CustomTimePickerStyle" parent="android:Widget.Material.TimePicker">

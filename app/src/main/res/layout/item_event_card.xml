@@ -1,119 +1,197 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cardEvent"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:layout_marginBottom="10dp"
-    android:background="@drawable/bg_rounded_card"
-    android:padding="12dp">
+    android:layout_marginBottom="12dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:orientation="vertical"
+        android:padding="14dp">
 
-        <ImageView
-            android:id="@+id/ivGameThumbnail"
-            android:layout_width="60dp"
-            android:layout_height="60dp"
-            android:background="#333842"
-            android:scaleType="centerCrop"
-            android:src="@drawable/ic_games"
-            android:padding="8dp"
-            android:contentDescription="Miniatura BGG" />
-
+        <!-- góra karty -->
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:layout_marginStart="12dp">
+            android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/tvGameTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Tytuł gry (z BGG)"
-                android:textColor="@color/text_white"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+            <ImageView
+                android:id="@+id/ivGameThumbnail"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_thumb"
+                android:backgroundTint="@color/cat_board_container"
+                android:contentDescription="Kategoria gry"
+                android:padding="14dp"
+                android:src="@drawable/ic_dice"
+                app:tint="@color/cat_board" />
 
-            <TextView
-                android:id="@+id/tvEventDescription"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="Opis sesji / poziom zaawansowania"
-                android:textColor="@color/text_muted"
-                android:textSize="12sp"
-                android:maxLines="1" />
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/tvEventDateTime"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Kiedy: 2023-10-20 18:00"
-                android:textColor="@color/text_white"
-                android:textSize="12sp" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/tvEventAddress"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Gdzie: Kraków, ul. Batorego 15"
-                android:textColor="@color/text_white"
-                android:textSize="12sp" />
+                    <TextView
+                        android:id="@+id/tvCategoryBadge"
+                        style="@style/Widget.GuildBoard.Badge"
+                        android:text="Planszówki" />
+
+                    <TextView
+                        android:id="@+id/tvJoinedBadge"
+                        style="@style/Widget.GuildBoard.Badge"
+                        android:layout_marginStart="6dp"
+                        android:backgroundTint="@color/accent_green_container"
+                        android:text="Dołączono"
+                        android:textColor="@color/accent_green"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvGameTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:text="Tytuł gry"
+                    android:textColor="@color/text_white"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvOrganizer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Organizuje: Jan_Gracz"
+                    android:textColor="@color/text_muted"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvEventDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:ellipsize="end"
+            android:lineSpacingExtra="2dp"
+            android:maxLines="2"
+            android:text="Opis sesji"
+            android:textColor="@color/text_white"
+            android:textSize="14sp" />
+
+        <!-- data i adres -->
+        <TextView
+            android:id="@+id/tvEventDateTime"
+            style="@style/Widget.GuildBoard.MetaText"
+            android:layout_marginTop="12dp"
+            android:drawableStart="@drawable/ic_calendar_small"
+            android:text="pt, 20 paź • 18:00" />
+
+        <TextView
+            android:id="@+id/tvEventAddress"
+            style="@style/Widget.GuildBoard.MetaText"
+            android:layout_marginTop="6dp"
+            android:drawableStart="@drawable/ic_location_small"
+            android:text="Kraków, ul. Batorego 15" />
+
+        <!-- miejsca -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <TextView
                 android:id="@+id/tvDistanceAndSeats"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:drawableStart="@drawable/ic_seat_small"
+                android:drawablePadding="6dp"
+                android:drawableTint="@color/accent_gold"
+                android:gravity="center_vertical"
+                android:text="3/5 miejsc zajętych"
+                android:textColor="@color/text_white"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvSeatsLeft"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Miejsca: 3/5"
-                android:textColor="@color/accent_gold"
-                android:textSize="12sp" />
+                android:text="2 wolne"
+                android:textColor="@color/accent_green"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/pbSeats"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:layout_marginTop="8dp"
+            android:max="100"
+            android:progress="60"
+            android:progressDrawable="@drawable/bg_seats_progress"
+            android:progressTint="@color/accent_gold" />
+
+        <TextView
+            android:id="@+id/tvUserStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_badge"
+            android:backgroundTint="@color/accent_green_container"
+            android:paddingStart="10dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="8dp"
+            android:text="Twój status: Na pewno • Gracz"
+            android:textColor="@color/accent_green"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <!-- przyciski -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnJoinEvent"
+                style="@style/Widget.GuildBoard.Button.Small.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Dołącz" />
+
+            <Button
+                android:id="@+id/btnOpenChat"
+                style="@style/Widget.GuildBoard.Button.Small.Tonal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="Czat"
+                app:icon="@drawable/ic_chat"
+                app:iconPadding="6dp"
+                app:iconSize="18dp" />
         </LinearLayout>
     </LinearLayout>
-
-    <TextView
-        android:id="@+id/tvUserStatus"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:background="@drawable/bg_chip"
-        android:padding="6dp"
-        android:text="Twój status: Może będę (Gracz)"
-        android:textColor="@color/accent_gold"
-        android:textSize="11sp"
-        android:textStyle="bold"
-        android:visibility="gone" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginTop="8dp">
-
-        <Button
-            android:id="@+id/btnJoinEvent"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:backgroundTint="@color/accent_green"
-            android:text="Dołącz do spotkania"
-            android:textColor="@color/text_white"
-            android:textSize="12sp" />
-
-        <Button
-            android:id="@+id/btnOpenChat"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="8dp"
-            android:backgroundTint="@color/surface_dark"
-            android:text="Otwórz czat (WS)"
-            android:textColor="@color/accent_gold"
-            android:textSize="12sp" />
-    </LinearLayout>
-
-</LinearLayout>
+</com.google.android.material.card.MaterialCardView>

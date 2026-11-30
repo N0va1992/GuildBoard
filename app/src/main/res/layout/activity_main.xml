@@ -5,70 +5,146 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/bg_dark">
+    android:background="@color/surface_dark">
 
-    <!-- Górny pasek z nawigacją i przyciskami -->
-    <RelativeLayout
+    <!-- górny pasek -->
+    <LinearLayout
         android:id="@+id/topBar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/surface_dark"
-        android:paddingHorizontal="12dp"
-        android:paddingVertical="10dp">
+        android:layout_height="64dp"
+        android:background="@drawable/bg_top_bar"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp">
 
-        <!-- Przycisk w lewym górnym rogu: Panel logowania -->
-        <ImageButton
-            android:id="@+id/btnLogin"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_alignParentStart="true"
-            android:layout_centerVertical="true"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Panel Logowania"
-            android:src="@drawable/ic_login"
-            app:tint="@color/accent_gold" />
+        <!-- logo, klik wraca do gier -->
+        <LinearLayout
+            android:id="@+id/brandArea"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_brand_ripple"
+            android:clickable="true"
+            android:contentDescription="GuildBoard, przejdź do listy gier"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp">
 
-        <!-- Tytuł aplikacji w środku -->
-        <TextView
-            android:id="@+id/tvHeaderTitle"
-            android:layout_width="wrap_content"
+        <ImageView
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_thumb"
+            android:backgroundTint="@color/accent_gold"
+            android:duplicateParentState="true"
+            android:importantForAccessibility="no"
+            android:padding="7dp"
+            android:src="@drawable/ic_dice"
+            app:tint="@color/on_accent" />
+
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
-            android:text="GuildBoard"
-            android:textColor="@color/accent_gold"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
 
-        <!-- Przycisk w prawym górnym rogu: Menu rozwijane -->
+            <TextView
+                android:id="@+id/tvHeaderTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="GuildBoard"
+                android:textColor="@color/text_white"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvHeaderSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Witaj, Gość"
+                android:textColor="@color/text_muted"
+                android:textSize="12sp" />
+        </LinearLayout>
+        </LinearLayout>
+
+        <!-- przełącznik motywu -->
+        <ImageButton
+            android:id="@+id/btnThemeToggle"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Przełącz tryb jasny / ciemny"
+            android:padding="12dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_light_mode"
+            app:tint="@color/text_muted" />
+
+        <!-- logowanie albo inicjały -->
+        <FrameLayout
+            android:layout_width="48dp"
+            android:layout_height="48dp">
+
+            <ImageButton
+                android:id="@+id/btnLogin"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_icon_button"
+                android:contentDescription="Zaloguj się"
+                android:padding="9dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_login"
+                app:tint="@color/accent_gold" />
+
+            <TextView
+                android:id="@+id/tvHeaderAvatar"
+                style="@style/Widget.GuildBoard.Initials"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:clickable="false"
+                android:focusable="false"
+                android:importantForAccessibility="no"
+                android:textSize="15sp"
+                android:visibility="gone" />
+        </FrameLayout>
+
         <ImageButton
             android:id="@+id/btnMenu"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_alignParentEnd="true"
-            android:layout_centerVertical="true"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Menu"
+            android:contentDescription="Więcej opcji"
             android:src="@drawable/ic_more"
-            app:tint="@color/accent_gold" />
+            app:tint="@color/text_muted" />
+    </LinearLayout>
 
-    </RelativeLayout>
-
-    <!-- Kontener na przełączane ekrany / fragmenty -->
     <FrameLayout
         android:id="@+id/fragment_container"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />
 
-    <!-- Dolne menu nawigacyjne -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider_color" />
+
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNavigationView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/surface_dark"
+        app:elevation="0dp"
+        app:itemActiveIndicatorStyle="@style/BottomNavIndicator"
         app:itemIconTint="@color/bottom_nav_item_color"
-        app:itemTextColor="@color/bottom_nav_item_color"
         app:itemRippleColor="@color/accent_gold_ripple"
+        app:itemTextColor="@color/bottom_nav_item_color"
         app:labelVisibilityMode="labeled"
         app:menu="@menu/bottom_nav_menu" />
 
