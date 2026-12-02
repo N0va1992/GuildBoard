@@ -1,39 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:gravity="center_vertical"
+    android:layout_marginBottom="8dp"
     android:background="@drawable/bg_rounded_card"
-    android:padding="12dp"
-    android:layout_marginBottom="8dp">
+    android:gravity="center_vertical"
+    android:minHeight="56dp"
+    android:orientation="horizontal"
+    android:padding="12dp">
 
     <ImageView
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:src="@drawable/ic_games"
-        android:contentDescription="Gra" />
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:background="@drawable/bg_thumb"
+        android:backgroundTint="@color/accent_gold_container"
+        android:importantForAccessibility="no"
+        android:padding="8dp"
+        android:src="@drawable/ic_dice"
+        app:tint="@color/accent_gold" />
 
     <TextView
         android:id="@+id/tvGuildGameTitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
         android:layout_marginStart="12dp"
+        android:layout_weight="1"
         android:text="Tytuł Gry"
         android:textColor="@color/text_white"
-        android:textSize="14sp"
+        android:textSize="15sp"
         android:textStyle="bold" />
 
     <TextView
         android:id="@+id/tvGuildGameCategory"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:background="@drawable/bg_chip"
-        android:paddingHorizontal="10dp"
-        android:paddingVertical="4dp"
-        android:text="Planszówki"
-        android:textColor="@color/accent_gold"
-        android:textSize="11sp" />
-
+        style="@style/Widget.GuildBoard.Badge"
+        android:text="Planszówki" />
 </LinearLayout>

@@ -1,36 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/bg_dark"
-    android:padding="10dp">
+    android:background="@color/bg_dark">
 
-    <!-- ZABLOKOWANY CZAT (Gdy niezalogowany) -->
+    <!-- czat gdy niezalogowany -->
     <LinearLayout
         android:id="@+id/layoutChatLocked"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
         android:gravity="center"
-        android:padding="24dp"
+        android:orientation="vertical"
+        android:padding="32dp"
         android:visibility="gone">
 
         <ImageView
-            android:layout_width="70dp"
-            android:layout_height="70dp"
-            android:src="@drawable/ic_chat"
-            app:tint="@color/accent_gold"
-            android:contentDescription="Czat Zablokowany" />
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:background="@drawable/bg_avatar_circle"
+            android:importantForAccessibility="no"
+            android:padding="20dp"
+            android:src="@drawable/ic_lock"
+            app:tint="@color/accent_gold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Czat Dostępny Dla Zalogowanych"
-            android:textColor="@color/accent_gold"
-            android:textSize="18sp"
+            android:layout_marginTop="20dp"
+            android:text="Czat stołu jest zamknięty"
+            android:textColor="@color/text_white"
+            android:textSize="19sp"
             android:textStyle="bold" />
 
         <TextView
@@ -38,22 +38,21 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:gravity="center"
-            android:text="Zaloguj się lub utwórz konto, aby uzyskać dostęp do czatu stolika i komunikować się z innymi graczami."
+            android:lineSpacingExtra="2dp"
+            android:text="Zaloguj się, aby rozmawiać z ekipą, ustalać godzinę gry i przeglądać karty postaci."
             android:textColor="@color/text_muted"
-            android:textSize="13sp" />
+            android:textSize="14sp" />
 
         <Button
             android:id="@+id/btnLoginForChat"
+            style="@style/Widget.GuildBoard.Button.Primary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:backgroundTint="@color/accent_gold"
-            android:text="Zaloguj się / Utwórz konto"
-            android:textColor="@color/bg_dark"
-            android:textStyle="bold" />
+            android:layout_marginTop="24dp"
+            android:text="Zaloguj się lub załóż konto" />
     </LinearLayout>
 
-    <!-- ODBLOKOWANY CZAT (Gdy zalogowany) -->
+    <!-- czat gdy zalogowany -->
     <LinearLayout
         android:id="@+id/layoutChatContent"
         android:layout_width="match_parent"
@@ -61,76 +60,123 @@
         android:orientation="vertical"
         android:visibility="visible">
 
-        <!-- Nagłówek czatu i status połączenia -->
+        <!-- nagłówek -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
+            android:background="@drawable/bg_top_bar"
             android:gravity="center_vertical"
-            android:background="@color/surface_dark"
-            android:padding="10dp"
-            android:layout_marginBottom="8dp">
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="12dp">
 
-            <View
-                android:id="@+id/vStatusDot"
-                android:layout_width="10dp"
-                android:layout_height="10dp"
-                android:background="@drawable/bg_chip"
-                android:backgroundTint="@color/accent_green" />
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_thumb"
+                android:backgroundTint="@color/cat_board_container"
+                android:importantForAccessibility="no"
+                android:padding="10dp"
+                android:src="@drawable/ic_dice"
+                app:tint="@color/cat_board" />
 
-            <TextView
-                android:id="@+id/tvWsStatus"
+            <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
                 android:layout_weight="1"
-                android:layout_marginStart="8dp"
-                android:text="Czat: Nemesis Lockdown (Połączono)"
-                android:textColor="@color/accent_gold"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvWsStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Nemesis Lockdown"
+                    android:textColor="@color/text_white"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:id="@+id/vStatusDot"
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:background="@drawable/bg_dot"
+                        android:backgroundTint="@color/accent_green" />
+
+                    <TextView
+                        android:id="@+id/tvChatSubtitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:text="Połączono • czat stołu"
+                        android:textColor="@color/text_muted"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
         </LinearLayout>
 
-        <!-- Lista wiadomości czatu -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvChatMessages"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:background="@color/surface_dark"
-            android:padding="8dp" />
+            android:clipToPadding="false"
+            android:paddingStart="12dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="8dp" />
 
-        <!-- Formularz wysyłania wiadomości -->
+        <!-- pisanie wiadomości -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@color/surface_dark"
+            android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:layout_marginTop="8dp">
+            android:padding="10dp">
 
             <EditText
                 android:id="@+id/etMessageInput"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:background="@drawable/bg_input_field"
-                android:hint="Wpisz treść wiadomości..."
-                android:inputType="text"
-                android:padding="12dp"
+                android:autofillHints=""
+                android:background="@drawable/bg_search"
+                android:hint="Napisz wiadomość…"
+                android:imeOptions="actionSend"
+                android:inputType="textCapSentences|textMultiLine"
+                android:maxLines="4"
+                android:minHeight="48dp"
+                android:paddingStart="18dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="18dp"
+                android:paddingBottom="12dp"
                 android:textColor="@color/text_white"
                 android:textColorHint="@color/text_hint"
-                android:textSize="14sp" />
+                android:textSize="15sp" />
 
             <ImageButton
                 android:id="@+id/btnSendMessage"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:layout_marginStart="8dp"
-                android:background="@drawable/bg_rounded_card"
-                android:backgroundTint="@color/accent_gold"
+                android:background="@drawable/bg_send_button"
                 android:contentDescription="Wyślij wiadomość"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
                 android:src="@drawable/ic_send"
-                app:tint="@color/bg_dark" />
+                app:tint="@color/on_accent" />
         </LinearLayout>
-
     </LinearLayout>
-
-</LinearLayout>
+</FrameLayout>

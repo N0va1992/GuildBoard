@@ -1,141 +1,185 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/bg_dark"
-    android:padding="12dp">
-
-    <!-- Nagłówek sekcji i pasek wyszukiwania -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical">
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Szukaj Stołu i Gry"
-            android:textColor="@color/text_white"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <Button
-            android:id="@+id/btnCreateEvent"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:backgroundTint="@color/accent_gold"
-            android:text="+ Zorganizuj spotkanie"
-            android:textColor="@color/bg_dark"
-            android:textSize="11sp"
-            android:textStyle="bold"
-            android:visibility="gone" />
-    </LinearLayout>
+    android:background="@color/bg_dark">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="8dp">
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
-        <EditText
-            android:id="@+id/etSearchGame"
-            android:layout_width="0dp"
-            android:layout_height="44dp"
-            android:layout_weight="1"
-            android:background="@drawable/bg_input_field"
-            android:drawableStart="@drawable/ic_search"
-            android:drawablePadding="8dp"
-            android:drawableTint="@color/text_muted"
-            android:hint="Szukaj gry, miasta lub organizatora..."
-            android:inputType="text"
-            android:paddingHorizontal="12dp"
-            android:textColor="@color/text_white"
-            android:textColorHint="@color/text_hint"
-            android:textSize="14sp" />
-
-        <ImageButton
-            android:id="@+id/btnFilterGames"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:layout_marginStart="8dp"
-            android:background="@drawable/bg_input_field"
-            android:contentDescription="Filtry"
-            android:src="@drawable/ic_filter"
-            app:tint="@color/accent_gold" />
-    </LinearLayout>
-
-    <!-- Kategoria / Chipy filtrujące -->
-    <HorizontalScrollView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:scrollbars="none"
-        android:layout_marginBottom="12dp">
-
+        <!-- nagłówek i szukajka -->
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="16dp">
 
             <TextView
-                android:id="@+id/chipAll"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_chip"
-                android:backgroundTint="@color/accent_gold"
-                android:paddingHorizontal="14dp"
-                android:paddingVertical="6dp"
-                android:text="Wszystkie"
-                android:textColor="@color/bg_dark"
-                android:textStyle="bold"
-                android:textSize="12sp" />
+                android:text="Znajdź stół"
+                android:textAppearance="@style/TextAppearance.GuildBoard.ScreenTitle" />
 
             <TextView
-                android:id="@+id/chipBoardgames"
+                android:id="@+id/tvEventsCount"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:background="@drawable/bg_chip"
-                android:paddingHorizontal="14dp"
-                android:paddingVertical="6dp"
-                android:text="Planszówki"
-                android:textColor="@color/text_white"
-                android:textSize="12sp" />
+                android:layout_marginTop="2dp"
+                android:text="Spotkania w Twojej okolicy"
+                android:textAppearance="@style/TextAppearance.GuildBoard.ScreenSubtitle" />
 
-            <TextView
-                android:id="@+id/chipRpg"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:background="@drawable/bg_chip"
-                android:paddingHorizontal="14dp"
-                android:paddingVertical="6dp"
-                android:text="Sesje RPG"
-                android:textColor="@color/text_white"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/chipTournaments"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:background="@drawable/bg_chip"
-                android:paddingHorizontal="14dp"
-                android:paddingVertical="6dp"
-                android:text="Turnieje"
-                android:textColor="@color/text_white"
-                android:textSize="12sp" />
+            <EditText
+                android:id="@+id/etSearchGame"
+                style="@style/Widget.GuildBoard.SearchField"
+                android:layout_width="match_parent"
+                android:layout_marginTop="14dp"
+                android:autofillHints=""
+                android:hint="Gra, miasto, miejsce lub organizator" />
         </LinearLayout>
-    </HorizontalScrollView>
 
-    <!-- Lista ogłoszeń / stołów -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvGameEvents"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        <!-- filtry -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:scrollbars="none">
 
-</LinearLayout>
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroupCategories"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingTop="10dp"
+                android:paddingBottom="6dp"
+                app:checkedChip="@id/chipAll"
+                app:chipSpacingHorizontal="8dp"
+                app:selectionRequired="true"
+                app:singleLine="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipAll"
+                    style="@style/Widget.GuildBoard.FilterChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Wszystkie" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipBoardgames"
+                    style="@style/Widget.GuildBoard.FilterChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Planszówki" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipRpg"
+                    style="@style/Widget.GuildBoard.FilterChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Sesje RPG" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipTournaments"
+                    style="@style/Widget.GuildBoard.FilterChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Turnieje" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipMine"
+                    style="@style/Widget.GuildBoard.FilterChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Moje stoły" />
+            </com.google.android.material.chip.ChipGroup>
+        </HorizontalScrollView>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvGameEvents"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingStart="16dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="96dp" />
+
+            <!-- gdy nic nie znaleziono -->
+            <LinearLayout
+                android:id="@+id/layoutEmptyEvents"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="32dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:background="@drawable/bg_avatar_circle"
+                    android:importantForAccessibility="no"
+                    android:padding="16dp"
+                    android:src="@drawable/ic_dice"
+                    app:tint="@color/accent_gold" />
+
+                <TextView
+                    android:id="@+id/tvEmptyTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Brak pasujących stołów"
+                    android:textColor="@color/text_white"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvEmptySubtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center"
+                    android:text="Zmień filtr lub wyszukiwaną frazę."
+                    android:textColor="@color/text_muted"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/btnClearFilters"
+                    style="@style/Widget.GuildBoard.Button.Small.Tonal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Wyczyść filtry" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- tylko dla organizatora / MG -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/btnCreateEvent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="16dp"
+        android:text="Zorganizuj"
+        android:textAllCaps="false"
+        android:textColor="@color/on_accent"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:backgroundTint="@color/accent_gold"
+        app:icon="@drawable/ic_add"
+        app:iconTint="@color/on_accent" />
+
+</FrameLayout>

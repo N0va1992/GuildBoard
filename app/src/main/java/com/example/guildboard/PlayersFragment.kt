@@ -47,7 +47,7 @@ class PlayersFragment : Fragment() {
         adapter = PlayerAdapter(
             players = allPlayers,
             onInviteClick = { player ->
-                Toast.makeText(requireContext(), "Wysłano zaproszenie do gracza: ${player.nickname}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), "Zaproszenie wysłane do ${player.nickname}", Toast.LENGTH_SHORT).show()
             }
         )
 
@@ -74,5 +74,22 @@ class PlayersFragment : Fragment() {
         }
 
         adapter.updatePlayers(filtered)
+        updateCount(filtered.size)
+    }
+
+    private fun updateCount(shown: Int) {
+        val root = view ?: return
+        root.findViewById<android.widget.TextView>(R.id.tvPlayersCount).text =
+            "${UiUtils.plural(allPlayers.size, "gracz", "gracze", "graczy")} • " +
+                UiUtils.plural(
+                    allPlayers.count { it.roleAndLevel.contains("Organizator", ignoreCase = true) },
+                    "organizator", "organizatorzy", "organizatorów"
+                )
+        root.findViewById<View>(R.id.tvPlayersEmpty).visibility = if (shown == 0) View.VISIBLE else View.GONE
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        updateCount(allPlayers.size)
     }
 }

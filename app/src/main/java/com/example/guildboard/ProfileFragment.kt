@@ -9,6 +9,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import com.google.android.material.chip.ChipGroup
 
 class ProfileFragment : Fragment() {
 
@@ -46,8 +47,6 @@ class ProfileFragment : Fragment() {
         btnEditProfile = view.findViewById(R.id.btnEditProfile)
         btnLoginFromProfile = view.findViewById(R.id.btnLoginFromProfile)
 
-        updateProfileUI()
-
         btnLoginFromProfile.setOnClickListener {
             (activity as? MainActivity)?.showLoginDialog()
         }
@@ -56,12 +55,21 @@ class ProfileFragment : Fragment() {
             Toast.makeText(requireContext(), "Otwieranie panelu zarządzania zgłoszeniami...", Toast.LENGTH_SHORT).show()
         }
 
+        view.findViewById<Button>(R.id.btnLogoutFromProfile).setOnClickListener {
+            (activity as? MainActivity)?.performLogout()
+        }
+
         btnEditProfile.setOnClickListener {
             val dialog = EditProfileDialogFragment.newInstance()
             dialog.show(parentFragmentManager, EditProfileDialogFragment.TAG)
         }
 
         return view
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        updateProfileUI()
     }
 
     override fun onResume() {
@@ -77,26 +85,22 @@ class ProfileFragment : Fragment() {
             layoutNotLoggedIn.visibility = View.GONE
             layoutLoggedIn.visibility = View.VISIBLE
 
-            tvNick.text = "${currentUser.nickname} (Ty)"
-            tvStatus.text = "Miejscowość: ${currentUser.city} • ${currentUser.roleAndLevel}"
+            tvNick.text = currentUser.nickname
+            view?.findViewById<TextView>(R.id.tvProfileInitials)?.text = UiUtils.initials(currentUser.nickname)
+            view?.findViewById<TextView>(R.id.tvProfileRoleBadge)?.text = currentUser.roleAndLevel
+            tvStatus.text = currentUser.city
 
             tvGamesCount.text = currentUser.gamesPlayed.toString()
             tvTablesCount.text = currentUser.tablesOrganized.toString()
+            tvRating.text = if (currentUser.rating > 0) String.format("%.1f ★", currentUser.rating) else "—"
 
-            if (currentUser.rating > 0) {
-                tvRating.text = "${currentUser.rating} ★"
-            } else {
-                tvRating.text = "Brak ★"
+            val games = currentUser.ownedGamesText.split(",").map { it.trim() }.filter { it.isNotEmpty() }
+            view?.findViewById<ChipGroup>(R.id.cgProfileGames)?.let { group ->
+                GameChips.fill(group, games)
+                group.visibility = if (games.isEmpty()) View.GONE else View.VISIBLE
             }
-
-            if (currentUser.ownedGamesText.isNotEmpty()) {
-                val formattedGames = currentUser.ownedGamesText
-                    .split(",")
-                    .joinToString("\n") { "• ${it.trim()}" }
-                tvGamesCollection.text = formattedGames
-            } else {
-                tvGamesCollection.text = "• Brak gier w kolekcji (Uzupełnij w edycji profilu)"
-            }
+            view?.findViewById<TextView>(R.id.tvCollectionCount)?.text = games.size.toString()
+            tvGamesCollection.visibility = if (games.isEmpty()) View.VISIBLE else View.GONE
         } else {
             layoutLoggedIn.visibility = View.GONE
             layoutNotLoggedIn.visibility = View.VISIBLE

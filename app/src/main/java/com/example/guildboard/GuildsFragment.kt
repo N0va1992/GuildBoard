@@ -173,7 +173,7 @@ class GuildsFragment : Fragment() {
         }
 
         tvMyGuildName.text = guild.name
-        tvMyGuildRoleAndMeta.text = "Twoja rola: $roleLabel | ${guild.city} | ${guild.memberCount} Członków"
+        tvMyGuildRoleAndMeta.text = "$roleLabel • ${guild.city} • ${UiUtils.members(guild.memberCount)}"
 
         if (role == "OWNER" || role == "MODERATOR") {
             chipGuildManage.visibility = View.VISIBLE
@@ -192,7 +192,7 @@ class GuildsFragment : Fragment() {
 
     private fun setupMyGuildSubSections(guild: Guild, currentUser: User, userRole: String) {
         val chatMessages = dbHelper.getGuildChatMessages(guild.id).toMutableList()
-        guildChatAdapter = ChatAdapter(chatMessages)
+        guildChatAdapter = ChatAdapter(chatMessages, currentUser.nickname)
         val chatLayoutManager = LinearLayoutManager(requireContext())
         chatLayoutManager.stackFromEnd = true
         rvGuildChatMessages.layoutManager = chatLayoutManager
@@ -262,22 +262,12 @@ class GuildsFragment : Fragment() {
         chips.forEachIndexed { index, chip ->
             chip.setOnClickListener {
                 chips.forEachIndexed { i, c ->
-                    if (i == index) {
-                        c.setBackgroundResource(R.drawable.bg_chip)
-                        c.backgroundTintList = android.content.res.ColorStateList.valueOf(
-                            ContextCompat.getColor(requireContext(), R.color.accent_gold)
-                        )
-                        c.setTextColor(ContextCompat.getColor(requireContext(), R.color.bg_dark))
-                        sections[i].visibility = View.VISIBLE
-                    } else {
-                        c.setBackgroundResource(R.drawable.bg_chip)
-                        c.backgroundTintList = null
-                        c.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_white))
-                        sections[i].visibility = View.GONE
-                    }
+                    UiUtils.styleTabChip(c, i == index)
+                    sections[i].visibility = if (i == index) View.VISIBLE else View.GONE
                 }
             }
         }
+        UiUtils.styleTabChip(chipGuildChat, true)
     }
 
     private fun showMemberActionMenu(guild: Guild, member: GuildMember, anchorView: View, currentUserRole: String, currentUser: User) {
@@ -307,7 +297,7 @@ class GuildsFragment : Fragment() {
         for (i in 0 until popup.menu.size()) {
             val item = popup.menu.getItem(i)
             val span = SpannableString(item.title)
-            span.setSpan(ForegroundColorSpan(Color.WHITE), 0, span.length, 0)
+            span.setSpan(ForegroundColorSpan(ContextCompat.getColor(requireContext(), R.color.text_white)), 0, span.length, 0)
             item.title = span
         }
 
